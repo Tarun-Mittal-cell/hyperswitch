@@ -1,6 +1,8 @@
-// Certus SAST regression test — isolated demonstration only
-const db = { query: statement => statement };
-
-function lookupPayment(req) {
-  return db.query("SELECT status, amount, currency FROM payments WHERE id = " + req.params.id);
+// Certus compliance demonstration — isolated test fixture
+function lookupPayment(db, req) {
+  const paymentId = req.params.id;
+  return db.query(
+    "SELECT status, amount, currency FROM payments WHERE id = $1",
+    [paymentId]
+  );
 }
